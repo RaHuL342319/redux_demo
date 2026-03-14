@@ -1,18 +1,18 @@
-import { configureStore, createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 type CounterState = {
   counter: number;
   showCounter: boolean;
 };
 
-const initialState: CounterState = {
+const initialCounterState: CounterState = {
   counter: 0,
   showCounter: true
 };
 
 const counterSlice = createSlice({
   name: "counter",
-  initialState,
+  initialState: initialCounterState,
   reducers: {
     increment(state, action: PayloadAction<number | undefined>) {
       state.counter += action.payload ?? 1;
@@ -26,9 +26,6 @@ const counterSlice = createSlice({
   }
 });
 
-const store = configureStore({
-  reducer: counterSlice.reducer
-});
 
 export const counterActions = counterSlice.actions;
-export default store;
+export default counterSlice;
