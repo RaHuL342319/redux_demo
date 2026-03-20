@@ -90,7 +90,7 @@ export const sendCartData = (cart: cartInitialState) => {
     );
 
     const sendCartDataApi = async () => {
-      const res = await fetch("https://avaran-e5274-default-rtdb.firebaseio.com/cart.json", {
+      const res = await fetch("https://api-example-firebase.com/cart.json", {
         method: "PUT",
         body: JSON.stringify({
             items: cart.items,
@@ -127,7 +127,7 @@ export const sendCartData = (cart: cartInitialState) => {
 export const fetchCartData = () => {
     return async(dispatch: AppDispatch) => {
         const fetchData = async () => {
-            const res = await fetch("https://avaran-e5274-default-rtdb.firebaseio.com/cart.json");
+            const res = await fetch("https://api-example-firebase.com/cart.json");
 
             if(!res.ok){
                 throw new Error ("Error during fetching Cart Data!!!")
